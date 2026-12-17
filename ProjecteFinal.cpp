@@ -547,7 +547,3 @@ public:
 };
 
 
-int main() {
-
-
-}
