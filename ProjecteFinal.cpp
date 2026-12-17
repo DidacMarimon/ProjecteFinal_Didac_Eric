@@ -97,17 +97,87 @@ private:
 
 public:
 
-   
+    Jugador(string nom, string dni, int edad, int dorsal, string posicio, int pagament)
+
+        :Persona(nom, dni, edad), 
+        Quota(pagament) {
+
+        Dorsal = dorsal; 
+        Posicio = posicio; 
+    }
+
     void pagarQuota() {
         
+        if (quota.estaPagada() == true) {
 
+            cout << "La cuota esta pagada" << endl; 
+        }
+        else {
+
+            quota.marcarPagada();
+            cout << "Quota pagada" << endl;
+        }
+    }
+
+    int getDorsal() const {
+
+        return Dorsal; 
+    }
+
+    int getImportQuota() const {
+
+        return quota.getQuota(); 
+    }
+
+    void mostrarDades() override {
+
+        Persona::mostrarDades();
+
+        cout << "Dorsal: " << Dorsal << endl; 
+        cout << "Posicio: " << Posicio << endl;
+        cout << "Quota: " << quota.getQuota() << endl;
     }
 };
 
 class Entrenador : public Persona {
 private:
+
     Salari salari;
     int AnysExperiencia;
+
+public: 
+
+    Entrenador(string nom, string dni, int edad, int anysExperiencia, int sou)
+
+        :Persona(nom, dni, edad),
+        salari(sou) {
+
+        AnysExperiencia = anysExperiencia; 
+    }
+
+    void cobrarSalari() {
+
+        cout << "Salari: " << salari.getSalari() << endl; 
+    }
+
+    int getAnysExperiencia() const {
+
+        return AnysExperiencia; 
+    }
+
+    int getImportSalari() const {
+
+        return salari.getSalari(); 
+    }
+
+    void mostrarDades() override {
+
+        Persona::mostrarDades();
+
+        cout << "Anys de experiencia: " << AnysExperiencia << endl; 
+        cout << "Salari: " << salari.getSalari() << endl; 
+     }
+        
 };
 
 class Cos_Tecnic {
