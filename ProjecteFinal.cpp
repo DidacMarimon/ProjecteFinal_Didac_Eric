@@ -1,5 +1,6 @@
 #include <string>
 #include <vector>
+#include <iostream>
 
 using namespace std;
 
@@ -11,6 +12,13 @@ private:
     int Edat;
 
 public: 
+
+    persona(string nom, string dni, int edad) {
+
+        Nom = nom; 
+        DNI = dni; 
+        Edad = edad; 
+    }
 
     string getNom() const{
 
@@ -25,7 +33,8 @@ public:
     void mostrarDades() {
 
         cout << "Nom: " << Nom << endl;
-        cout << "DNI " << DNI << endl;
+        cout << "DNI:  " << DNI << endl;
+        cout << "Edad: " << Edad << endl;
     }
 };
 
@@ -37,6 +46,12 @@ private:
 
 public:
 
+    Quota(int pagament) {
+
+        Pagament = pagament; 
+        Pagaga = false; 
+    }
+
     int getQuota() const{
 
         retun Quota;
@@ -44,8 +59,8 @@ public:
 
     void marcarPagada() {
 
-            cout << "Pagada." << endl;
-            Pagada == true;
+        cout << "Pagada." << endl;
+        Pagada = true;
     }
 
     bool estaPagada() {
@@ -62,20 +77,27 @@ private:
 
 public:
 
-    int getSalari() const{
-        return Salari;
+    Salari(int sou) {
 
+        Sou = sou; 
+    }
+
+    int getSalari() const{
+
+        return sou;
     }
 };
 
 class Jugador : public Persona {
 private:
+    
     Quota quota;
     int Dorsal;
     string Posicio;
 
 public:
 
+   
     void pagarQuota() {
         
 
