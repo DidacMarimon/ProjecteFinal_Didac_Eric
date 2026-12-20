@@ -11,30 +11,29 @@ private:
     string DNI;
     int Edat;
 
-public: 
+public:
 
     Persona(string nom, string dni, int edat) {
 
-        Nom = nom; 
-        DNI = dni; 
-        Edat = edat; 
+        Nom = nom;
+        DNI = dni;
+        Edat = edat;
     }
 
-    string getNom() const{
+    string getNom() const {
 
-        return Nom; 
+        return Nom;
     }
 
-    string getDNI() const{
-
-        return DNI; 
+    string getDNI() const {
+        return DNI;
     }
 
-    void mostrarDades() {
+    virtual void mostrarDades() {
 
         cout << "Nom: " << Nom << endl;
-        cout << "DNI:  " << DNI << endl;
-        cout << "Edad: " << Edat << endl;
+        cout << "DNI: " << DNI << endl;
+        cout << "Edat: " << Edat << endl;
     }
 };
 
@@ -48,29 +47,26 @@ public:
 
     Quota(int pagament) {
 
-        Pagament = pagament; 
-        Pagada = false; 
+        Pagament = pagament;
+        Pagada = false;
     }
 
-    int getQuota() const{
-
+    int getQuota() const {
         return Pagament;
     }
 
     void marcarPagada() {
 
-        cout << "Pagada." << endl;
         Pagada = true;
     }
 
     bool estaPagada() {
 
-        cout << "Prèviament pagada." << endl;
+        return Pagada;
     }
 };
 
 class Salari {
-
 private:
 
     int Sou;
@@ -79,10 +75,10 @@ public:
 
     Salari(int sou) {
 
-        Sou = sou; 
+        Sou = sou;
     }
 
-    int getSalari() const{
+    int getSalari() const {
 
         return Sou;
     }
@@ -90,52 +86,66 @@ public:
 
 class Jugador : public Persona {
 private:
-    
+
     Quota quota;
     int Dorsal;
     string Posicio;
 
 public:
 
-    Jugador(string nom, string dni, int edat, int dorsal, string posicio, int pagament)
+    Jugador(string nom, string dni, int edat,
+        int dorsal, string posicio, int pagament)
 
-        :Persona(nom, dni, edat), 
-        quota(pagament) {
+        : Persona(nom, dni, edat), quota(pagament) {
 
-        Dorsal = dorsal; 
-        Posicio = posicio; 
+        Dorsal = dorsal;
+        Posicio = posicio;
+    }
+
+    bool quotaPagada() {
+
+        return quota.estaPagada();
     }
 
     void pagarQuota() {
-        
+
         if (quota.estaPagada() == true) {
 
-            cout << "La cuota esta pagada" << endl; 
+            cout << "La quota esta pagada." << endl;
         }
         else {
 
             quota.marcarPagada();
-            cout << "Quota pagada" << endl;
+            cout << "Quota pagada." << endl;
         }
     }
 
     int getDorsal() const {
 
-        return Dorsal; 
+        return Dorsal;
     }
 
     int getImportQuota() const {
 
-        return quota.getQuota(); 
+        return quota.getQuota();
     }
 
     void mostrarDades() override {
 
         Persona::mostrarDades();
 
-        cout << "Dorsal: " << Dorsal << endl; 
+        cout << "Dorsal: " << Dorsal << endl;
         cout << "Posicio: " << Posicio << endl;
         cout << "Quota: " << quota.getQuota() << endl;
+
+        if (quotaPagada()) {
+
+            cout << "Estat: pagada" << endl;
+        }
+        else {
+
+            cout << "Estat: pendent" << endl;
+        }
     }
 };
 
@@ -145,39 +155,40 @@ private:
     Salari salari;
     int AnysExperiencia;
 
-public: 
+public:
 
-    Entrenador(string nom, string dni, int edat, int anysExperiencia, int sou)
+    Entrenador(string nom, string dni, int edat,
+        int anysExperiencia, int sou)
 
-        :Persona(nom, dni, edat),
-        salari(sou) {
+        : Persona(nom, dni, edat), salari(sou) {
 
-        AnysExperiencia = anysExperiencia; 
+        AnysExperiencia = anysExperiencia;
     }
 
     void cobrarSalari() {
 
-        cout << "Salari: " << salari.getSalari() << endl; 
+        cout << "Salari: " << salari.getSalari() << endl;
     }
 
     int getAnysExperiencia() const {
 
-        return AnysExperiencia; 
+        return AnysExperiencia;
     }
 
     int getImportSalari() const {
 
-        return salari.getSalari(); 
+        return salari.getSalari();
     }
 
     void mostrarDades() override {
 
         Persona::mostrarDades();
 
-        cout << "Anys de experiencia: " << AnysExperiencia << endl; 
-        cout << "Salari: " << salari.getSalari() << endl; 
-     }
-        
+        cout << "Anys d'experiencia: "
+            << AnysExperiencia << endl;
+
+        cout << "Salari: " << salari.getSalari() << endl;
+    }
 };
 
 class Cos_Tecnic {
@@ -189,11 +200,8 @@ public:
 
     void afegirEntrenador() {
 
-        string nom;
-        string dni;
-        int edat;
-        int anys;
-        int sou;
+        string nom, dni;
+        int edat, anys, sou;
 
         cout << "Nom: ";
         cin >> nom;
@@ -218,29 +226,29 @@ public:
     void eliminarEntrenador() {
 
         string dni;
-        vector <Entrenador>auxiliar; //creem un vector buit 
+        vector<Entrenador> auxiliar;
 
-        cout << "DNI de l'entrenador: "; // demanem un dni
+        cout << "DNI de l'entrenador: ";
         cin >> dni;
 
-        for (int i = 0; i < Entrenadors.size(); i++) { //recorrem el bucle 
+        for (int i = 0; i < Entrenadors.size(); i++) {
 
-            if (Entrenadors[i].getDNI() != dni) { //si el dni es diferent al dni que hem escrit el copiem al vector auxiliar
+            if (Entrenadors[i].getDNI() != dni) {
 
                 auxiliar.push_back(Entrenadors[i]);
             }
         }
 
-        Entrenadors = auxiliar; // el vector original pasa a tindre unicament els entrenadors que volem conservar 
+        Entrenadors = auxiliar;
     }
 
     void mostrarEntrenadors() {
 
         for (int i = 0; i < Entrenadors.size(); i++) {
 
-            Entrenadors[i]->mostrarDades();
+            Entrenadors[i].mostrarDades();
+            cout << endl;
         }
-
     }
 
     int calcularSalaris() {
@@ -249,7 +257,7 @@ public:
 
         for (int i = 0; i < Entrenadors.size(); i++) {
 
-            total = total + Entrenadors[i].getImportSalari(); //Per entrenador[x], es fa un sumatori total dels salaris del cos técnic.
+            total = total + Entrenadors[i].getImportSalari();
         }
 
         return total;
@@ -262,55 +270,73 @@ private:
     int ResultatLocal;
     int ResultatVisitant;
     string Data;
-    string Rival;
-    string Local; 
-     
+    string Visitant;
+    string Local;
+    int aCasa;
 
-public: 
+public:
 
     Partits() {
 
         ResultatLocal = 0;
-        ResultatVisitant = 0; 
+        ResultatVisitant = 0;
     }
 
     void veureResultat() {
 
-        cout << "El partit jugat el  " << Data << " ha quedat: " << endl;
-        cout << Local << ": " << ResultatLocal << " - " << Rival << ": " << ResultatVisitant << endl;
+        cout << "El partit jugat el " << Data
+            << " ha quedat: " << endl;
 
+        cout << Local << ": " << ResultatLocal
+            << " - " << Visitant << ": "
+            << ResultatVisitant << endl;
     }
 
-    void introduirResultat() {
+    void introduirResultat(string equip) {
 
-        cout << "Data: " << endl;
+        cout << "Data: ";
         cin >> Data;
 
-        cout << "Local: " << endl;
-        cin >> Local;
+        cout << "Rival: ";
+        string contrari;
+        cin >> contrari;
 
-        cout << "Rival: " << endl;
-        cin >> Rival;
+        do {
 
-        cout << "Resultat local: " << endl;
+            cout << "1. Local  2. Visitant: ";
+            cin >> aCasa;
+
+        } while (aCasa != 1 && aCasa != 2);
+
+        if (aCasa == 1) {
+
+            Local = equip;
+            Visitant = contrari;
+        }
+        else {
+
+            Local = contrari;
+            Visitant = equip;
+        }
+
+        cout << "Resultat local: ";
         cin >> ResultatLocal;
 
-        cout << "Resultat visitant: " << endl;
+        cout << "Resultat visitant: ";
         cin >> ResultatVisitant;
     }
 
     int sumarPuntuacio() {
 
-        if (ResultatLocal > ResultatVisitant) {
+        if ((aCasa == 1 && ResultatLocal > ResultatVisitant) ||
+            (aCasa == 2 && ResultatVisitant > ResultatLocal)) {
 
             return 3;
         }
-
-        else if(ResultatLocal == ResultatVisitant){
+        else if (ResultatLocal == ResultatVisitant) {
 
             return 1;
         }
-
         else {
 
             return 0;
@@ -328,7 +354,7 @@ private:
     Cos_Tecnic CosTecnic;
     int Puntuacio;
 
-public: 
+public:
 
     Equip(string nom, string categoria) {
 
@@ -349,8 +375,12 @@ public:
 
     void fitxarJugador() {
 
-        string nom, dni, posicio;
-        int edat, dorsal, pagament;
+        string nom;
+        string dni;
+        string posicio;
+        int edat;
+        int dorsal;
+        int pagament;
 
         cout << "Nom: ";
         cin >> nom;
@@ -390,15 +420,14 @@ public:
                 auxiliar.push_back(Jugadors[i]);
             }
         }
+
         Jugadors = auxiliar;
     }
 
     void afegirPartit() {
 
         Partits partit;
-
-        partit.introduirResultat();
-
+        partit.introduirResultat(Nom);
         Puntuacio = Puntuacio + partit.sumarPuntuacio();
 
         partits.push_back(partit);
@@ -409,6 +438,7 @@ public:
         for (int i = 0; i < Jugadors.size(); i++) {
 
             Jugadors[i].mostrarDades();
+            cout << endl;
         }
     }
 
@@ -422,13 +452,59 @@ public:
         CosTecnic.mostrarEntrenadors();
     }
 
+    void eliminarEntrenador() {
+
+        CosTecnic.eliminarEntrenador();
+    }
+
+    void pagarQuota() {
+
+        string dni;
+
+        cout << "DNI del jugador: ";
+        cin >> dni;
+
+        for (int i = 0; i < Jugadors.size(); i++) {
+
+            if (Jugadors[i].getDNI() == dni) {
+
+                Jugadors[i].pagarQuota();
+                return;
+            }
+        }
+
+        cout << "Jugador no trobat." << endl;
+    }
+
+    void mostrarPartits() {
+
+        if (partits.size() == 0) {
+
+            cout << "No hi ha partits." << endl;
+        }
+
+        for (int i = 0; i < partits.size(); i++) {
+
+            partits[i].veureResultat();
+            cout << endl;
+        }
+    }
+
+    void mostrarPuntuacio() {
+
+        cout << "Punts de " << Nom << ": " << Puntuacio << endl;
+    }
+
     int calcularQuotes() {
 
         int total = 0;
 
         for (int i = 0; i < Jugadors.size(); i++) {
 
-            total = total + Jugadors[i].getImportQuota();
+            if (Jugadors[i].quotaPagada()) {
+
+                total = total + Jugadors[i].getImportQuota();
+            }
         }
 
         return total;
@@ -441,7 +517,7 @@ public:
 };
 
 class Club {
-private: 
+private:
 
     vector<Equip> Equips;
     string Nom;
@@ -466,6 +542,15 @@ public:
         cout << "Categoria: ";
         cin >> categoria;
 
+        for (int i = 0; i < Equips.size(); i++) {
+
+            if (Equips[i].getNom() == nom) {
+
+                cout << "Aquest nom ja existeix. Tria un altre nom." << endl;
+                return;
+            }
+        }
+
         Equip equip(nom, categoria);
 
         cout << "Nombre de jugadors: ";
@@ -487,17 +572,40 @@ public:
         Equips.push_back(equip);
     }
 
-    void eliminarEquip() {
+    // Retorna la posicio de l'equip dins del vector.
+    int buscarEquip() {
 
         string nom;
-        vector<Equip> auxiliar;
 
         cout << "Nom de l'equip: ";
         cin >> nom;
 
         for (int i = 0; i < Equips.size(); i++) {
 
-            if (Equips[i].getNom() != nom) {
+            if (Equips[i].getNom() == nom) {
+
+                return i;
+            }
+        }
+
+        cout << "Equip no trobat." << endl;
+        return -1;
+    }
+
+    void eliminarEquip() {
+
+        int pos = buscarEquip();
+
+        if (pos == -1) {
+
+            return;
+        }
+
+        vector<Equip> auxiliar;
+
+        for (int i = 0; i < Equips.size(); i++) {
+
+            if (i != pos) {
 
                 auxiliar.push_back(Equips[i]);
             }
@@ -506,15 +614,105 @@ public:
         Equips = auxiliar;
     }
 
+    void fitxarJugador() {
+
+        int pos = buscarEquip();
+
+        if (pos != -1) {
+
+            Equips[pos].fitxarJugador();
+        }
+    }
+
+    void expulsarJugador() {
+
+        int pos = buscarEquip();
+
+        if (pos != -1) {
+
+            Equips[pos].expulsarJugador();
+        }
+    }
+
+    void afegirEntrenador() {
+
+        int pos = buscarEquip();
+
+        if (pos != -1) {
+
+            Equips[pos].afegirEntrenador();
+        }
+    }
+
+    void eliminarEntrenador() {
+
+        int pos = buscarEquip();
+
+        if (pos != -1) {
+
+            Equips[pos].eliminarEntrenador();
+        }
+    }
+
+    void pagarQuota() {
+
+        int pos = buscarEquip();
+
+        if (pos != -1) {
+
+            Equips[pos].pagarQuota();
+        }
+    }
+
+    void afegirPartit() {
+
+        int pos = buscarEquip();
+
+        if (pos != -1) {
+
+            Equips[pos].afegirPartit();
+        }
+    }
+
+    void mostrarPartits() {
+
+        int pos = buscarEquip();
+
+        if (pos != -1) {
+
+            Equips[pos].mostrarPartits();
+        }
+    }
+
+    void mostrarPuntuacio() {
+
+        int pos = buscarEquip();
+
+        if (pos != -1) {
+
+            Equips[pos].mostrarPuntuacio();
+        }
+    }
+
     void mostrarEquips() {
 
-        for (int i = 0; i < Equips.size(); i++) {
+        if (Equips.size() == 0) {
 
-            cout << "Nom: " << Equips[i].getNom() << endl;
-            cout << "Categoria: " << Equips[i].getCategoria() << endl;
+            cout << "No hi ha equips creats." << endl;
+        }
+        else {
 
-            Equips[i].mostrarJugadors();
-            Equips[i].mostrarEntrenadors();
+            for (int i = 0; i < Equips.size(); i++) {
+
+                cout << "Nom: " << Equips[i].getNom() << endl;
+                cout << "Categoria: " << Equips[i].getCategoria() << endl;
+
+                cout << "----- JUGADORS -----" << endl;
+                Equips[i].mostrarJugadors();
+
+                cout << "----- ENTRENADORS -----" << endl;
+                Equips[i].mostrarEntrenadors();
+            }
         }
     }
 
@@ -526,6 +724,7 @@ public:
 
             total = total + Equips[i].calcularQuotes();
         }
+
         return total;
     }
 
@@ -537,6 +736,7 @@ public:
 
             total = total + Equips[i].calcularSalaris();
         }
+
         return total;
     }
 
@@ -546,4 +746,116 @@ public:
     }
 };
 
+int main() {
 
+    string nom, ubicacio;
+    int opcio = 0;
+
+    cout << "Nom del club: ";
+    cin >> nom;
+
+    cout << "Ubicacio del club: ";
+    cin >> ubicacio;
+
+    Club club(nom, ubicacio);
+
+    do {
+
+        cout << endl;
+        cout << "===== GESTIO DEL CLUB =====" << endl;
+        cout << "1. Crear equip" << endl;
+        cout << "2. Eliminar equip" << endl;
+        cout << "3. Mostrar equips" << endl;
+        cout << "4. Consultar ingressos" << endl;
+        cout << "5. Consultar despeses" << endl;
+        cout << "6. Consultar balanc economic" << endl;
+        cout << "7. Fitxar jugador" << endl;
+        cout << "8. Expulsar jugador" << endl;
+        cout << "9. Afegir entrenador" << endl;
+        cout << "10. Eliminar entrenador" << endl;
+        cout << "11. Pagar quota" << endl;
+        cout << "12. Afegir partit" << endl;
+        cout << "13. Mostrar partits" << endl;
+        cout << "14. Mostrar puntuacio" << endl;
+        cout << "0. Sortir" << endl;
+
+        cout << "Selecciona una opcio: ";
+        cin >> opcio;
+
+        switch (opcio) {
+
+        case 1:
+            club.crearEquip();
+            break;
+
+        case 2:
+            club.eliminarEquip();
+            break;
+
+        case 3:
+            club.mostrarEquips();
+            break;
+
+        case 4:
+            cout << "Ingressos: "
+                << club.calcularIngressos()
+                << " euros" << endl;
+            break;
+
+        case 5:
+            cout << "Despeses: "
+                << club.calcularDespeses()
+                << " euros" << endl;
+            break;
+
+        case 6:
+            cout << "Balanc: "
+                << club.calcularBalanc()
+                << " euros" << endl;
+            break;
+
+        case 7:
+            club.fitxarJugador();
+            break;
+
+        case 8:
+            club.expulsarJugador();
+            break;
+
+        case 9:
+            club.afegirEntrenador();
+            break;
+
+        case 10:
+            club.eliminarEntrenador();
+            break;
+
+        case 11:
+            club.pagarQuota();
+            break;
+
+        case 12:
+            club.afegirPartit();
+            break;
+
+        case 13:
+            club.mostrarPartits();
+            break;
+
+        case 14:
+            club.mostrarPuntuacio();
+            break;
+
+        case 0:
+            cout << "Fi del programa." << endl;
+            break;
+
+        default:
+            cout << "Opcio incorrecta." << endl;
+            break;
+        }
+
+    } while (opcio != 0);
+
+    return 0;
+}
