@@ -93,8 +93,7 @@ private:
 
 public:
 
-    Jugador(string nom, string dni, int edat,
-        int dorsal, string posicio, int pagament)
+    Jugador(string nom, string dni, int edat, int dorsal, string posicio, int pagament)
 
         : Persona(nom, dni, edat), quota(pagament) {
 
@@ -157,8 +156,7 @@ private:
 
 public:
 
-    Entrenador(string nom, string dni, int edat,
-        int anysExperiencia, int sou)
+    Entrenador(string nom, string dni, int edat, int anysExperiencia, int sou)
 
         : Persona(nom, dni, edat), salari(sou) {
 
@@ -533,8 +531,10 @@ public:
 
     void crearEquip() {
 
-        string nom, categoria;
-        int numJugadors, numEntrenadors;
+        string nom; 
+        string categoria;
+        int numJugadors;
+        int numEntrenadors;
 
         cout << "Nom de l'equip: ";
         cin >> nom;
@@ -572,7 +572,6 @@ public:
         Equips.push_back(equip);
     }
 
-    // Retorna la posicio de l'equip dins del vector.
     int buscarEquip() {
 
         string nom;
@@ -858,4 +857,5 @@ int main() {
     } while (opcio != 0);
 
     return 0;
+
 }
