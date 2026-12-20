@@ -857,5 +857,4 @@ int main() {
     } while (opcio != 0);
 
     return 0;
-
 }
